@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1f33;
+  --color-navy2: #102b40;
+  --color-card: #103747;
+  --color-teal: #16a39a;
+  --color-mint: #70d6c1;
+  --color-amber: #ffc66d;
+  --color-ink: #f5f7fa;
+  --color-muted: #a8bac8;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b1f33;
+  color: #f5f7fa;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(112, 214, 193, 0.3);
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #0b1f33; }
+::-webkit-scrollbar-thumb { background: #28556a; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #16a39a; }
+
+@layer components {
+  .cc-card {
+    @apply rounded-2xl border border-white/10 bg-card/70 shadow-[0_16px_40px_rgba(0,0,0,0.16)];
+  }
+  .cc-card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-mint/30 hover:shadow-[0_20px_45px_rgba(0,0,0,0.25)];
+  }
+  .cc-input {
+    @apply w-full rounded-xl border border-white/10 bg-navy/70 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-teal focus:ring-2 focus:ring-teal/20;
+  }
+  .cc-label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-muted;
+  }
+  .cc-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#12968e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .cc-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-ink transition duration-200 hover:border-mint/35 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .cc-btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amber px-4 py-2.5 text-sm font-bold text-navy transition hover:bg-[#ffd28a] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .cc-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-muted;
+  }
+  .cc-section {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+}
+
+.bg-grid {
+  background-image: linear-gradient(rgba(112, 214, 193, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 214, 193, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,.045), rgba(255,255,255,.1), rgba(255,255,255,.045));
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fadeIn .35s ease-out both; }
